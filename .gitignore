@@ -1,0 +1,9 @@
+data/
+*.sqlite*
+*.db*
+.env*
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

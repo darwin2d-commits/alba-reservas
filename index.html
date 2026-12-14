@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alba · Agenda de reservas</title>
+  <link rel="icon" href="/alba.svg">
+  <link rel="stylesheet" href="/estilos.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="anterior" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="siguiente" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="mas" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="tabla" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m6-11v11"/></symbol>
+    <symbol id="lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  </svg>
+  <header class="cabecera">
+    <div class="ancho">
+      <div class="marca"><img src="/alba.svg" alt="" width="43" height="43">Alba</div>
+      <span class="negocio">Estudio de bienestar</span>
+      <span id="entorno"></span>
+      <button class="primario" id="nueva" disabled><svg aria-hidden="true"><use href="#mas"/></svg>Nueva reserva</button>
+    </div>
+  </header>
+  <main class="ancho">
+    <aside>
+      <section class="calendario bloque" aria-label="Calendario">
+        <div class="fila">
+          <h2 id="mes"></h2>
+          <button id="mesPrev" class="ico" aria-label="Mes anterior"><svg><use href="#anterior"/></svg></button>
+          <button id="mesSig" class="ico" aria-label="Mes siguiente"><svg><use href="#siguiente"/></svg></button>
+        </div>
+        <div class="semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div id="dias"></div>
+      </section>
+      <section class="equipo bloque">
+        <h2>Profesionales</h2>
+        <div id="equipo"></div>
+      </section>
+      <p id="instruccion">Selecciona un horario libre para reservar o abre una cita para cambiar su estado.</p>
+    </aside>
+    <section class="agenda" aria-label="Agenda diaria">
+      <div class="encabezado">
+        <h1 id="titulo" aria-live="polite">Agenda del día</h1>
+        <div class="navegacion">
+          <button class="ico" id="prev" aria-label="Día anterior"><svg><use href="#anterior"/></svg></button>
+          <button id="hoy">Hoy</button>
+          <button class="ico" id="sig" aria-label="Día siguiente"><svg><use href="#siguiente"/></svg></button>
+        </div>
+      </div>
+      <div class="subtitulo">
+        <div class="resumen" id="resumen"></div>
+        <div class="vistas" role="group" aria-label="Vista de la agenda">
+          <button id="grilla" aria-label="Ver horario" title="Horario"><svg><use href="#tabla"/></svg></button>
+          <button id="listado" aria-label="Ver lista y cancelaciones" title="Lista y cancelaciones"><svg><use href="#lista"/></svg></button>
+        </div>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <div class="bloque" id="contenido"></div>
+      <p class="nota" id="nota"></p>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editorTitulo">
+    <div class="fila">
+      <h2 id="editorTitulo">Nueva reserva</h2>
+      <button class="ico" id="salir" aria-label="Cerrar"><svg><use href="#cerrar"/></svg></button>
+    </div>
+    <form id="formulario">
+      <label>Cliente<input type="text" name="cliente" required maxlength="70" autocomplete="off" placeholder="Nombre o alias" pattern=".*\S.*"></label>
+      <label>Servicio<select name="servicioId" required></select></label>
+      <label>Profesional<select name="profesionalId" required></select></label>
+      <div class="campos">
+        <label>Fecha<input type="date" name="fecha" min="1000-01-01" max="9999-12-31" required></label>
+        <label>Hora disponible<select name="hora" required></select></label>
+      </div>
+      <p id="ayuda" role="status"></p>
+      <button class="primario" type="submit" id="guardar">Crear reserva</button>
+    </form>
+    <div id="detalle"></div>
+    <p id="problema" role="alert" hidden></p>
+  </dialog>
+  <div id="aviso" role="status"></div>
+</body>
+</html>

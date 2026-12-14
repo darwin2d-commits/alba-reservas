@@ -1,0 +1,13 @@
+{
+  "name": "alba-reservas",
+  "version": "1.0.0",
+  "description": "Agenda local para un estudio de bienestar",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js --demo",
+    "local": "node server.js",
+    "test": "node --test"
+  }
+}
